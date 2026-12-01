@@ -50,7 +50,7 @@ def ev(b):
   elif p==-1:t-=100+P[31-i]
   elif p==-2:t-=300+K[i]
  return t
-B=40000;N=[0];T={};HI={};KL=[[] for _ in range(64)]
+B=30000;N=[0];T={};HI={};KL=[[] for _ in range(64)]
 class X(Exception):pass
 def cv(b,m):
  v=0
@@ -84,7 +84,7 @@ def ab(b,s,d,a,e,y):
  if not ms:return -100000
  if cp(ms[0]):ms.sort(key=lambda m:-cv(b,m))
  else:ms.sort(key=lambda m:-(5000 if m in KL[y] else HI.get(m[0]*32+m[1],0)))
- be=-10**9;cut=0
+ be=-10**9;cut=0;a0=a
  for m in ms:
   v=-ab(ap(b,m,s),s^1,d-1,-e,-a,y+1)
   if v>be:be=v
@@ -94,7 +94,7 @@ def ab(b,s,d,a,e,y):
     KL[y]=[m]+KL[y][:1]
     h=m[0]*32+m[1];HI[h]=HI.get(h,0)+d*d
    cut=1;break
- if not cut:T[k]=be
+ if not cut and be>a0:T[k]=be
  return be
 def sr(b,s,ms):
  if len(ms)==1:return ms[0]
